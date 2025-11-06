@@ -7,6 +7,6 @@ import androidx.room.PrimaryKey
 data class Note(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0, // 0 pour que Room génère l'ID
-    val title: String,
+    val title: String = "note",
     val content: String
 )

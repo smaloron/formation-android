@@ -22,7 +22,7 @@ abstract class AppDatabase : RoomDatabase() {
                     "note_database"
                 )
                     // ATTENTION : Uniquement pour ce TP. Ne jamais utiliser en production.
-                    .allowMainThreadQueries()
+                    //.allowMainThreadQueries()
                     .build()
                 INSTANCE = instance
                 instance

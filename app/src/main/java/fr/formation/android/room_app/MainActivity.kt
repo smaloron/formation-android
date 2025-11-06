@@ -3,10 +3,12 @@ package fr.formation.android.room_app
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import fr.formation.android.room_app.database.AppDatabase
 import fr.formation.android.room_app.database.Note
 import fr.formation.android.room_app.databinding.ActivityMainBinding
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
@@ -42,7 +44,15 @@ class MainActivity : AppCompatActivity() {
                 val newNote = Note(title = title, content = content)
 
                 // L'insérer dans la base de données
-                db.noteDao().insert(newNote)
+                //db.noteDao().insert(newNote)
+
+                lifecycleScope.launch {
+                    // C'est maintenant un contexte de coroutine, on peut appeler des fonctions suspendues
+                    db.noteDao().insert(newNote)
+
+                    // On recharge les notes APRES que l'insertion soit terminée
+                    loadNotes()
+                }
 
                 // Rafraîchir la liste affichée
                 loadNotes()
@@ -58,7 +68,9 @@ class MainActivity : AppCompatActivity() {
      * Récupère toutes les notes depuis la base de données et met à jour l'adapter.
      */
     private fun loadNotes() {
-        val notes = db.noteDao().getAllNotes()
-        noteAdapter.updateNotes(notes)
+        lifecycleScope.launch {
+            val notes = db.noteDao().getAllNotes()
+            noteAdapter.updateNotes(notes)
+        }
     }
 }
